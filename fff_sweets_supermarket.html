@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover sweets, groceries, beverages and everyday essentials at FFF Sweets & Supermarket.">
+  <title>FFF Sweets &amp; Supermarket | Everyday Shopping, Elevated</title>
+  <style>
+    :root{
+      --bg:#0b0b0b;--panel:#141414;--panel2:#1b1a17;--gold:#d6b36a;
+      --gold2:#f1d99b;--cream:#f7f1e5;--muted:#b9b1a2;--line:rgba(214,179,106,.22);
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .container{width:min(var(--max),calc(100% - 40px));margin:auto}
+    .announcement{background:var(--gold);color:#17130b;text-align:center;padding:8px 14px;font-size:.78rem;font-weight:700;letter-spacing:.12em}
+    header{position:sticky;top:0;z-index:20;background:rgba(11,11,11,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    .nav{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;min-width:220px}
+    .brand-mark{width:48px;height:48px;flex:none}
+    .brand-name{font-family:Georgia,serif;font-size:1.03rem;line-height:1.15;letter-spacing:.04em}
+    .brand-name small{display:block;color:var(--gold);font:700 .62rem Arial,sans-serif;letter-spacing:.22em;margin-top:5px}
+    nav{display:flex;align-items:center;gap:25px;font-size:.88rem;color:#e7dfd0}
+    nav a:hover,.text-link:hover{color:var(--gold2)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--gold);background:var(--gold);color:#17130b;padding:12px 20px;font-weight:700;letter-spacing:.04em;transition:.2s}
+    .nav-cta:hover,.btn:hover{background:var(--gold2);transform:translateY(-2px)}
+    .menu-toggle{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px}
+    .hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 80% 45%,rgba(164,124,50,.20),transparent 38%),linear-gradient(115deg,#0b0b0b 25%,#17140e 100%)}
+    .hero:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(214,179,106,.18);border-radius:50%;right:-120px;top:30px;box-shadow:0 0 0 35px rgba(214,179,106,.025),0 0 0 75px rgba(214,179,106,.02)}
+    .hero-inner{position:relative;z-index:1;min-height:570px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px;padding-top:60px;padding-bottom:60px}
+    .eyebrow{color:var(--gold);font-size:.75rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase}
+    h1,h2,h3{font-family:Georgia,'Times New Roman',serif;font-weight:500}
+    h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.02;margin:18px 0}
+    h1 span{color:var(--gold)}
+    .hero-copy{max-width:560px;color:#c9c0b1;font-size:1.05rem}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn-outline{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:12px 20px;color:var(--cream);font-weight:700}
+    .btn-outline:hover{border-color:var(--gold);color:var(--gold2)}
+    .hero-art{min-height:390px;display:grid;place-items:center;position:relative}
+    .gold-orbit{width:min(350px,80vw);aspect-ratio:1;border-radius:50%;border:1px solid rgba(214,179,106,.5);display:grid;place-items:center;box-shadow:0 0 80px rgba(214,179,106,.08),inset 0 0 60px rgba(214,179,106,.06)}
+    .gold-orbit:before{content:"";position:absolute;width:270px;height:270px;border:1px dashed rgba(214,179,106,.35);border-radius:50%}
+    .hero-emblem{width:210px;height:210px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#2c2416,#0d0c0a);border:2px solid var(--gold);color:var(--gold2);font:4.5rem Georgia,serif;box-shadow:0 18px 60px #000}
+    .hero-caption{position:absolute;bottom:22px;color:var(--gold);letter-spacing:.25em;font-size:.7rem}
+    section{padding:86px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 42px}
+    .section-head h2{font-size:clamp(2rem,4vw,3.2rem);margin:10px 0}
+    .section-head p{color:var(--muted);margin:0}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .category{background:linear-gradient(145deg,#1a1916,#101010);border:1px solid var(--line);padding:25px 18px;text-align:center;min-height:165px;transition:.25s}
+    .category:hover{transform:translateY(-5px);border-color:var(--gold)}
+    .category .emoji{font-size:2.1rem;display:block;margin-bottom:12px}
+    .category h3{font-size:1.15rem;margin:0}
+    .category p{font-size:.8rem;color:var(--muted);margin:6px 0 0}
+    .products-section{background:#10100f}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .product{background:var(--panel);border:1px solid rgba(214,179,106,.15);overflow:hidden}
+    .product-art{height:175px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#40331d,#191713 68%);font-size:4rem}
+    .product-info{padding:18px}
+    .product-info h3{font-size:1.15rem;margin:0 0 5px}
+    .product-info p{color:var(--muted);font-size:.83rem;margin:0 0 12px}
+    .price{color:var(--gold2);font-weight:700}
+    .tag{display:inline-block;color:#1b160b;background:var(--gold);font-size:.65rem;font-weight:700;padding:4px 8px;letter-spacing:.08em;margin-bottom:10px}
+    .note{text-align:center;color:#9f9687;font-size:.78rem;margin-top:22px}
+    .offer{background:linear-gradient(110deg,#211a0e,#100f0d);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .offer-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .offer h2{font-size:clamp(2rem,4vw,3.1rem);margin:8px 0}
+    .offer p{color:var(--muted);max-width:650px;margin:0}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:55px;align-items:center}
+    .about-card{min-height:310px;border:1px solid var(--line);background:radial-gradient(circle at center,rgba(214,179,106,.16),transparent 60%),#15130f;display:grid;place-items:center;text-align:center;padding:30px}
+    .about-card strong{font:3.8rem Georgia,serif;color:var(--gold)}
+    .about-card span{display:block;letter-spacing:.2em;font-size:.72rem;color:var(--muted)}
+    .about-copy h2{font-size:2.8rem;margin:10px 0}
+    .about-copy p{color:var(--muted)}
+    .contact{background:#10100f}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .contact-item{padding:24px;border:1px solid var(--line);background:#151515}
+    .contact-item b{display:block;color:var(--gold);margin-bottom:8px}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:#a9a091;font-size:.8rem}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .gold{color:var(--gold)}
+    @media(max-width:850px){
+      nav{gap:14px}.nav-cta{display:none}.hero-inner{grid-template-columns:1fr;min-height:auto;text-align:center}.hero-copy{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:330px}.categories,.products{grid-template-columns:repeat(2,1fr)}.about-grid{grid-template-columns:1fr;gap:30px}
+    }
+    @media(max-width:600px){
+      .container{width:min(var(--max),calc(100% - 28px))}.nav{min-height:70px}.menu-toggle{display:block}
+      nav{display:none;position:absolute;top:70px;left:0;right:0;background:#111;padding:18px 22px 24px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      nav.open{display:flex}.hero-inner{padding-top:55px;padding-bottom:45px}h1{font-size:3rem}.hero-art{min-height:280px}.gold-orbit{width:250px}.gold-orbit:before{width:195px;height:195px}.hero-emblem{width:150px;height:150px;font-size:3.4rem}
+      section{padding:65px 0}.categories{gap:10px}.category{padding:20px 10px;min-height:145px}.category h3{font-size:1rem}.products{gap:10px}.product-art{height:130px;font-size:3rem}.product-info{padding:13px}.product-info h3{font-size:1rem}.offer-inner{align-items:flex-start;flex-direction:column}.contact-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A LITTLE LUXURY IN EVERYDAY SHOPPING</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="FFF Sweets and Supermarket home">
+        <svg class="brand-mark" viewBox="0 0 100 100" role="img" aria-label="FFF monogram logo">
+          <circle cx="50" cy="50" r="46" fill="#11100d" stroke="#d6b36a" stroke-width="2.5"/>
+          <circle cx="50" cy="50" r="39" fill="none" stroke="#d6b36a" stroke-width=".8"/>
+          <path d="M31 29h39M31 29v42M31 49h29M50 29v42M50 29h25M50 49h20M68 29v42" fill="none" stroke="#f1d99b" stroke-width="5" stroke-linecap="square"/>
+          <circle cx="50" cy="82" r="2" fill="#d6b36a"/>
+        </svg>
+        <span class="brand-name">FFF SWEETS<small>&amp; SUPERMARKET</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">MENU ☰</button>
+      <nav id="mainNav">
+        <a href="#home">Home</a><a href="#categories">Categories</a><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#categories">EXPLORE STORE</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div>
+          <div class="eyebrow">Welcome to FFF</div>
+          <h1>Everyday essentials.<br><span>Extraordinary</span> care.</h1>
+          <p class="hero-copy">From delightful sweets to everyday groceries, discover a thoughtful selection for your home and the people you love.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#products">EXPLORE PRODUCTS</a>
+            <a class="btn-outline" href="#about">OUR STORY</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="FFF premium brand emblem">
+          <div class="gold-orbit"><div class="hero-emblem">FFF</div></div>
+          <div class="hero-caption">QUALITY · VALUE · CARE</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">Explore our store</div><h2>Shop by Category</h2><p>Discover everyday favourites and little treats, all in one place.</p></div>
+        <div class="categories">
+          <a class="category" href="#products"><span class="emoji">🍫</span><h3>Sweets &amp; Chocolates</h3><p>Sweet moments, shared</p></a>
+          <a class="category" href="#products"><span class="emoji">🍪</span><h3>Biscuits &amp; Snacks</h3><p>Perfect little bites</p></a>
+          <a class="category" href="#products"><span class="emoji">🌾</span><h3>Groceries</h3><p>Everyday pantry needs</p></a>
+          <a class="category" href="#products"><span class="emoji">🥤</span><h3>Beverages</h3><p>Refresh and recharge</p></a>
+          <a class="category" href="#products"><span class="emoji">🧹</span><h3>Household Products</h3><p>Care for your home</p></a>
+          <a class="category" href="#products"><span class="emoji">🥛</span><h3>Dairy Products</h3><p>Fresh daily essentials</p></a>
+          <a class="category" href="#products"><span class="emoji">🥬</span><h3>Fresh Fruits &amp; Vegetables</h3><p>Colourful, fresh choices</p></a>
+          <a class="category" href="#products"><span class="emoji">🧴</span><h3>Personal Care</h3><p>Everyday self-care</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">A few customer favourites</div><h2>Featured Products</h2><p>A sample selection to introduce the range available at FFF.</p></div>
+        <div class="products">
+          <article class="product"><div class="product-art">🍫</div><div class="product-info"><span class="tag">SWEET TREATS</span><h3>Chocolate Selection</h3><p>A delicious treat for any moment.</p><div class="price">LKR 850.00</div></div></article>
+          <article class="product"><div class="product-art">🍪</div><div class="product-info"><span class="tag">SNACK TIME</span><h3>Assorted Biscuits</h3><p>A crunchy favourite for tea time.</p><div class="price">LKR 420.00</div></div></article>
+          <article class="product"><div class="product-art">🌾</div><div class="product-info"><span class="tag">PANTRY ESSENTIAL</span><h3>Premium Rice</h3><p>A staple for everyday family meals.</p><div class="price">LKR 1,250.00</div></div></article>
+          <article class="product"><div class="product-art">🥤</div><div class="product-info"><span class="tag">REFRESHING</span><h3>Fruit Drink</h3><p>A refreshing drink to enjoy chilled.</p><div class="price">LKR 350.00</div></div></article>
+        </div>
+        <p class="note">Sample products and prices for the project demonstration. Replace with verified store products and current prices before publishing for customers.</p>
+      </div>
+    </section>
+
+    <section class="offer">
+      <div class="container offer-inner">
+        <div><div class="eyebrow">Something special</div><h2>A little more joy in every visit.</h2><p>Keep an eye on this space for featured products, seasonal selections and special store announcements.</p></div>
+        <a class="btn" href="#contact">GET IN TOUCH</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="about-card"><div><strong>FFF</strong><span>SWEETS &amp; SUPERMARKET</span></div></div>
+        <div class="about-copy"><div class="eyebrow">The FFF experience</div><h2>More than shopping.<br><span class="gold">A part of your day.</span></h2><p>FFF Sweets &amp; Supermarket brings together treats, pantry staples and household essentials in one welcoming place. Our goal is to make everyday shopping feel simple, convenient and special.</p><p>We believe the little things matter: a favourite snack, a kitchen essential or something sweet to share.</p></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">We would love to hear from you</div><h2>Get in Touch</h2><p>Visit us or contact the store for product and availability information.</p></div>
+        <div class="contact-grid">
+          <div class="contact-item"><b>Visit Our Store</b><span>FFF Sweets &amp; Supermarket<br>Store address to be added</span></div>
+          <div class="contact-item"><b>Call Us</b><span>Store phone number to be added</span></div>
+          <div class="contact-item"><b>Opening Hours</b><span>Store opening hours to be added</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> FFF Sweets &amp; Supermarket. All rights reserved.</span><span class="gold">QUALITY · VALUE · CARE</span><span>Prices shown are illustrative samples.</span></div></footer>
+  <script>
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('mainNav');
+    toggle.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
